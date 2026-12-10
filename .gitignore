@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.mutmut-cache/
+*.py[cod]
+trace.jsonl
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Frontend/editor artifacts
+frontend/.DS_Store
+node_modules/
