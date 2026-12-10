@@ -35,4 +35,4 @@ def run_generation(source_code: str, function_name: str | None = None,
         "trace_events": [],
         "errors": [],
     }
-    return get_graph().invoke(state, config={"recursion_limit": 100})
+    return get_graph().invoke(state, config={"recursion_limit": 300})
