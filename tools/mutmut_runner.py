@@ -166,10 +166,13 @@ def run_mutmut(source_code: str, test_code: str, timeout_seconds: int = 45,
                                              timeout=min(timeout_seconds, 15), check=False)
                 results_text = (result_proc.stdout + "\n" + result_proc.stderr).strip()[-12000:]
                 survivors = [line.strip() for line in results_text.splitlines()
-                             if line.strip() and ("candidate.py" in line or "candidate." in line)]
-                summary = re.search(r"(?:killed|killed mutants?)\D+(\d+).*?(?:total|mutants?)\D+(\d+)",
-                                    run_output, flags=re.I | re.S)
-                killed, total = (int(summary.group(1)), int(summary.group(2))) if summary else (None, None)
+                             if line.strip() and ("candidate.py" in line or "candidate." in line)]                # mutmut 3.x prints progress lines like: "34/34  🎉 22 🫥 0  ⏰ 0  🤔 0  🙁 12  🔇 0"
+                progress = re.findall(r"(\d+)/(\d+)\s+🎉\s*(\d+)", run_output)
+                if progress:
+                    _, total_s, killed_s = progress[-1]
+                    total, killed = int(total_s), int(killed_s)
+                else:
+                    killed, total = None, None
                 return {"status": "completed", "engine": "mutmut", "evaluation_scope": "mutmut",
                         "full_mutation_score_available": bool(total), "evaluation_complete": True,
                         "total": total, "killed": killed, "survived": survivors,
