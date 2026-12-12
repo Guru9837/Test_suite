@@ -147,7 +147,7 @@ def run_mutmut(source_code: str, test_code: str, timeout_seconds: int = 45,
         tests_dir.mkdir()
         (tests_dir / "test_candidate.py").write_text(test_code, encoding="utf-8")
         (root / "pyproject.toml").write_text(
-            '[tool.mutmut]\npaths_to_mutate = "candidate.py"\ntests_dir = "tests/"\n', encoding="utf-8"
+            '[tool.mutmut]\nsource_paths = ["candidate.py"]\npytest_add_cli_args_test_selection = ["tests/"]\n', encoding="utf-8"
         )
         env = {"PATH": os.environ.get("PATH", ""), "HOME": str(root),
                "PYTHONDONTWRITEBYTECODE": "1", "PYTHONNOUSERSITE": "1",
